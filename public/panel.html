@@ -103,7 +103,7 @@ dialog ol{padding-left:18px;margin:0}dialog li{margin-bottom:6px;color:#ddd5c6}d
 .prog .cab .badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font:800 10px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
 .badge.si{color:var(--verde);border:1px solid #3a6142;background:#112016}.badge.no{color:var(--rojo);border:1px solid #6e2f29;background:#241210}.badge.nuevo{color:var(--azul);border:1px solid #34506f;background:#111b27}
 .prog .meta{color:var(--gris);font-size:12px;margin-top:3px}.prog .cab .acc2{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.prog.oculto .cab img{opacity:.45}dialog input[type=text],dialog input[type=date],dialog input[type=time],dialog input[type=number]{width:100%;min-height:42px;padding:9px 12px;border:1px solid #4b4538;background:#0b0b0c;border-radius:6px;margin-top:6px;color:inherit}
+.prog.oculto .cab img{opacity:.45}dialog input[type=text],dialog input[type=url],dialog input[type=date],dialog input[type=time],dialog input[type=number]{width:100%;min-height:42px;padding:9px 12px;border:1px solid #4b4538;background:#0b0b0c;border-radius:6px;margin-top:6px;color:inherit}
 dialog .dl{display:block;margin-top:12px;color:#ddd5c6;font-size:13px;font-weight:600}dialog .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpi small{display:block;margin-top:4px;color:#7f7a70;font-size:11px}.kpi .bar{margin-top:8px;width:100%}.kpi.kq b{color:var(--verde)}
 .pshow{border:1px solid var(--linea);background:linear-gradient(160deg,#151412,#0d0d0e);margin-bottom:14px;border-radius:6px;overflow:hidden}
@@ -111,7 +111,7 @@ dialog .dl{display:block;margin-top:12px;color:#ddd5c6;font-size:13px;font-weigh
 .phead{display:grid;grid-template-columns:200px 1fr auto;gap:18px;padding:16px;align-items:center}
 .phead img{width:200px;aspect-ratio:1.92;object-fit:cover;border:1px solid rgba(215,173,85,.4);border-radius:3px;background:#000}
 .pinfo h3{margin:0;font:700 22px/1.2 var(--serif);color:var(--oro3)}
-.pbadges{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}.psala{color:var(--gris);font-size:12px}
+.pbadges{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}.psala{color:var(--gris);font-size:12px}.pventa{margin-top:6px;font-size:12px;color:var(--gris)}.pventa a{color:var(--oro2)}
 .badge{display:inline-block;padding:2px 9px;border-radius:999px;font:800 10px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase}
 .badge.si{color:var(--verde);border:1px solid #3a6142;background:#112016}.badge.no{color:var(--rojo);border:1px solid #6e2f29;background:#241210}.badge.nuevo{color:var(--azul);border:1px solid #34506f;background:#111b27}
 .pstats{display:flex;gap:26px;margin-top:12px;flex-wrap:wrap}.pstats b{display:block;font:900 26px/1 var(--serif);color:var(--oro3)}.pstats span{display:block;margin-top:4px;color:var(--gris);font-size:11px;letter-spacing:.06em;text-transform:uppercase}.pstats .q b{color:var(--verde)}
@@ -362,9 +362,10 @@ function programa(){
       <div class="phead"><img src="${esc(s.img)}" alt="">
         <div class="pinfo"><h3>${esc(s.show)}</h3>
           <div class="pbadges"><span class="badge ${s.visible?'si':'no'}">${s.visible?'Visible en la web':'Oculto en la web'}</span>${s.nuevo?'<span class="badge nuevo">Nuevo</span>':''}${s.sala?`<span class="psala">${esc(s.sala)}</span>`:''}</div>
+          <div class="pventa">${s.venta?`Cartel enlazado a <a href="${esc(s.venta)}" target="_blank" rel="noopener">${esc(s.venta.replace(/^https:\/\//,'').slice(0,60))}</a>`:'<span>Cartel sin enlace de venta</span>'}</div>
           <div class="pstats"><div><b>${r.abiertas}</b><span>funciones disponibles</span></div><div><b>${r.ped}</b><span>de ${r.cupo} pedidas</span></div><div class="q"><b>${r.quedan}</b><span>quedan</span></div></div>
           <div class="bar big"><i style="width:${pct(r.ped,r.cupo)}%"></i></div></div>
-        <div class="pacc"><button class="btn sm oro" data-nf="${s.key}">+ Nueva función</button><button class="btn sm" data-vis="${s.key}">${s.visible?'Ocultar en la web':'Mostrar en la web'}</button><button class="btn sm rojo" data-del="${s.key}">Eliminar</button></div>
+        <div class="pacc"><button class="btn sm oro" data-nf="${s.key}">+ Nueva función</button><button class="btn sm" data-venta="${s.key}">${s.venta?'Cambiar enlace de venta':'Añadir enlace de venta'}</button><button class="btn sm" data-vis="${s.key}">${s.visible?'Ocultar en la web':'Mostrar en la web'}</button><button class="btn sm rojo" data-del="${s.key}">Eliminar</button></div>
       </div>
       <button class="ptoggle" data-tog="${s.key}">${open?'Ocultar funciones':'Ver las '+r.total+(r.total===1?' función':' funciones')} <span>${open?'▲':'▼'}</span></button>
       ${open?(fs.length?`<div class="fgrid">${chips}</div>`:'<p class="hint" style="padding:0 16px 16px">Sin funciones todavía. Pulsa «+ Nueva función».</p>'):''}
@@ -393,6 +394,9 @@ $('#programa').addEventListener('click',async e=>{
       <label class="dl">Estado<select id="nfE"><option value="abierta">Abierta: aparece en la web</option><option value="oculta">Oculta: solo en el panel</option></select></label>
       <label class="dl">Observaciones<textarea id="nfO" maxlength="300"></textarea></label>`,'Crear función'))
       accion(b,()=>api('crearFuncion',{key:s.key,fecha:$('#nfF').value,hora:$('#nfH').value,cupo:$('#nfC').value,sala:$('#nfS').value,estado:$('#nfE').value,observaciones:$('#nfO').value}),'Función creada')}
+  else if(b.dataset.venta){const s=D.shows[b.dataset.venta]
+    if(await dialogo('Enlace de venta · '+s.show,`<label class="dl">Página de venta en OneBox<input type="url" id="vtU" maxlength="500" placeholder="https://..." value="${esc(s.venta||'')}"></label><p class="hint" style="margin-top:8px">Al pinchar en el cartel de los correos se abrirá esta página. Déjalo vacío para quitar el enlace.</p>`,'Guardar'))
+      accion(b,()=>api('venta',{key:s.key,url:$('#vtU').value}),'Enlace de venta guardado')}
   else if(b.dataset.vis){const s=D.shows[b.dataset.vis],nuevo=!s.visible
     if(await dialogo(nuevo?'Mostrar en la web':'Ocultar en la web',`<b>${esc(s.show)}</b><p style="margin-top:10px">Ahora está <b>${s.visible?'visible':'oculto'}</b> en la web. ${nuevo?'Sus funciones abiertas con plazas volverán a aparecer en el formulario.':'Desaparecerá del formulario; las solicitudes ya hechas se mantienen.'}</p>`,nuevo?'Mostrar':'Ocultar'))
       accion(b,()=>api('visibilidad',{key:s.key,visible:nuevo}),nuevo?'Espectáculo visible':'Espectáculo oculto')}
