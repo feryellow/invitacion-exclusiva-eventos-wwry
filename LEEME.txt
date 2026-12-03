@@ -1,0 +1,49 @@
+Gran Teatro Pavón · Invitaciones de eventos corporativos · diciembre 2026 - enero 2027
+
+WEB
+  /              Landing con el formulario
+  /gracias.html  Página tras enviar la solicitud
+  /panel.html    Panel de gestión (contraseña en PANEL_PASSWORD)
+
+DATOS
+  Netlify Database (PostgreSQL). La tabla se crea con la migración de netlify/database/migrations al desplegar.
+  Si se prefiere una base externa, definir DATABASE_URL y se usará esa.
+  Carteles subidos desde el panel: Netlify Blobs (almacén pavon-carteles).
+
+VARIABLES DE ENTORNO (Netlify)
+  PANEL_PASSWORD  contraseña del panel (mínimo 20 caracteres)
+  RESEND_API_KEY  clave de Resend con permiso de envío para yellowmedia.es
+  MAIL_FROM       remitente, por defecto: Gran Teatro Pavón <avisos@yellowmedia.es>
+  NOTIFY_TO       destinatarios de los avisos internos, separados por comas
+
+CIRCUITO DE CORREOS (todos con la imagen del espectáculo)
+  Solicitud nueva     → invitado: acuse · interno: «Nueva solicitud»
+  Confirmar (panel)   → invitado: «Nos vemos en el Gran Teatro Pavón» · interno: «Preparar invitaciones»
+  Cambiar función     → interno: «Cambio de función» · invitado (opcional)
+  Cancelar            → interno: «Invitaciones canceladas» · invitado (opcional). Las plazas vuelven a la función.
+  Asistió             → botón de seguimiento comercial (manual)
+  Plantilla de envío masivo: plantillas/invitacion-campana.html
+
+ESTADOS
+  Pendiente → Confirmada → Entregada → Asistió / No asistió · Cancelada (se conserva el registro)
+
+LISTA DE INVITADOS
+  Por defecto solo pueden pedir entradas eventos@, gerencia@, fernando@ y taquilla@granteatropavon.com.
+  La tanda externa se activa desde el panel (importar archivo o botón de los 623 de Príncipe Pío).
+  lista.json guarda huellas SHA-256, no direcciones. Máximo dos entradas por correo.
+
+CUPOS
+  pases.json lleva el cupo inicial de cada función. Desde el panel se cambia sin volver a desplegar.
+  No cambiar los identificadores de pases.json con la campaña abierta.
+
+IMÁGENES
+  public/img/shows/0-8.jpg: imagen de cada espectáculo (el número es el prefijo del identificador en pases.json).
+  Desde Panel › Carteles se puede sustituir cualquiera sin volver a desplegar.
+
+VERSIÓN DE LOS CORREOS
+  Oscura (negro y oro) o clara (crema y marrón). Se elige en Panel › Correos, por separado para invitados y para el equipo interno.
+  Plantillas de envío masivo: plantillas/invitacion-campana.html (oscura) y plantillas/invitacion-campana-clara.html (clara).
+
+PROGRAMACIÓN (Panel › Programación)
+  Nuevo espectáculo, nueva función, ocultar o mostrar un espectáculo en la web y quitar funciones sin solicitudes activas.
+  Los cambios se guardan en la base de datos (pavon_config.catalogo) y se suman a pases.json sin volver a desplegar.

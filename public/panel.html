@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de invitaciones · Gran Teatro Pavón</title>
+<link rel="icon" href="/img/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--oro:#d7ad55;--oro2:#e9c27d;--oro3:#ffe3a0;--negro:#070809;--n2:#0e0f11;--n3:#16171a;--linea:#2a2620;--crema:#f6f2e9;--gris:#a9a69d;--rojo:#e07a6e;--verde:#8fc79a;--azul:#8db4e8;--serif:'Playfair Display',Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--negro);color:var(--crema);font:15px/1.5 var(--sans)}body{min-width:320px}
+a{color:var(--oro2)}button,input,select,textarea{font:inherit;color:inherit}
+.wrap{width:min(100% - 28px,1240px);margin:0 auto;padding:0 0 70px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(7,8,9,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(215,173,85,.3)}
+.top .wrap{display:flex;align-items:center;gap:18px;padding:14px 0}
+.top img{width:74px;height:auto;display:block}
+.top h1{margin:0;font:700 clamp(20px,3vw,28px)/1.1 var(--serif);color:var(--oro3)}
+.top .sub{color:var(--gris);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.top .acc{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:38px;padding:8px 15px;border:1px solid #5b5446;background:var(--n3);border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;white-space:nowrap}
+.btn:hover{border-color:var(--oro)}
+.btn.oro{background:linear-gradient(180deg,#efcc73,#c29435);color:#15110a;border-color:var(--oro3);font-weight:800}
+.btn.rojo{border-color:#7a2f2f;color:#ffb5b5;background:#2a1212}
+.btn.sm{min-height:32px;padding:5px 12px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:wait}
+.login{max-width:440px;margin:12vh auto 0;padding:34px;border:1px solid rgba(215,173,85,.45);background:linear-gradient(160deg,#1a1815,#0b0b0c);text-align:center}
+.login img{width:120px;margin:0 auto 18px;display:block}
+.login h2{font:700 26px var(--serif);color:var(--oro3);margin:0 0 20px}
+.login input{width:100%;min-height:48px;padding:12px 14px;border:1px solid #66604f;background:#101113;margin-bottom:12px;font-size:16px}
+.err{color:#ffb5b5;margin-top:10px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:22px 0 18px}
+.kpi{border:1px solid var(--linea);background:var(--n2);padding:14px 14px 12px}
+.kpi b{display:block;font:900 30px/1 var(--serif);color:var(--oro3)}
+.kpi span{display:block;margin-top:7px;color:var(--gris);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.kpi.alerta b{color:#ffcf6e}
+nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--linea);margin-bottom:18px;overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:11px 16px;cursor:pointer;color:var(--gris);font-weight:600;white-space:nowrap}
+nav.tabs button.on{color:var(--oro3);border-color:var(--oro)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filtros input,.filtros select{min-height:40px;padding:8px 12px;border:1px solid #4b4538;background:var(--n2);border-radius:6px}
+.filtros input{flex:1;min-width:200px}
+.hint{color:var(--gris);font-size:13px;margin:0 0 14px}
+.sol{display:grid;grid-template-columns:150px 1fr auto;gap:16px;padding:14px;border:1px solid var(--linea);background:var(--n2);margin-bottom:10px}
+.sol.cancelada{opacity:.55}
+.sol .poster{width:150px;aspect-ratio:1.92;object-fit:cover;display:block;border:1px solid rgba(215,173,85,.35);background:#000}
+.sol h3{margin:0;font:700 17px/1.25 var(--serif);color:var(--oro2)}
+.sol .fn{color:var(--gris);font-size:13px;margin:2px 0 8px}
+.sol .who{font-weight:700}.sol .emp{color:#e7dccb}.sol .mail{font-size:13px;color:var(--gris);word-break:break-all}
+.sol .prev{font-size:12px;color:var(--gris);margin-top:4px}
+.sol .notas{margin-top:8px;font-size:13px;color:#e8d9b8;background:#1b1812;border-left:2px solid var(--oro);padding:6px 10px;white-space:pre-wrap}
+.sol .der{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:160px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid}
+.chip.pendiente{color:#ffcf6e;border-color:#7a6327;background:#2a220f}
+.chip.confirmada{color:var(--azul);border-color:#34506f;background:#111b27}
+.chip.entregada{color:#c7b2f0;border-color:#4d3f6e;background:#1a1526}
+.chip.asistio{color:var(--verde);border-color:#3a6142;background:#112016}
+.chip.no_asistio{color:#c9a99f;border-color:#5a4640;background:#1e1614}
+.chip.cancelada{color:var(--rojo);border-color:#6e2f29;background:#241210}
+.n{font:900 22px/1 var(--serif);color:var(--oro3)}.n small{font:600 11px var(--sans);color:var(--gris);text-transform:uppercase;letter-spacing:.06em}
+.mails{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.mails span{font-size:11px;padding:2px 7px;border-radius:4px;background:#1c1d20;color:var(--gris)}
+.mails span.ok{color:var(--verde)}.mails span.ko{color:#ffb5b5;background:#2a1212}
+.acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #1f1d19}
+.acts .sep{flex:1}
+.vacio{padding:40px;text-align:center;color:var(--gris);border:1px dashed var(--linea)}
+.show{border:1px solid var(--linea);background:var(--n2);margin-bottom:16px}
+.show .cab{display:flex;gap:16px;align-items:center;padding:12px;border-bottom:1px solid var(--linea)}
+.show .cab img{width:160px;aspect-ratio:1.92;object-fit:cover;border:1px solid rgba(215,173,85,.35)}
+.show .cab h3{margin:0;font:700 20px var(--serif);color:var(--oro2)}
+.show .cab .tot{color:var(--gris);font-size:13px}
+.bar{height:5px;background:#26231d;border-radius:3px;overflow:hidden;margin-top:8px;width:min(320px,100%)}.bar i{display:block;height:100%;background:var(--oro)}
+table.fx{width:100%;border-collapse:collapse}
+table.fx td,table.fx th{padding:8px 12px;border-bottom:1px solid #1d1b18;text-align:left;font-size:13px;vertical-align:top}
+table.fx th{color:var(--gris);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+table.fx tr.pasada{opacity:.4}
+table.fx .llena{color:var(--rojo);font-weight:700}
+.cupo{display:flex;gap:6px;align-items:center}.cupo input{width:62px;min-height:32px;padding:4px 8px;border:1px solid #4b4538;background:#101113;border-radius:4px}
+.mod{font-size:11px;color:#ffcf6e}
+.carteles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cartel{border:1px solid var(--linea);background:var(--n2);padding:12px}
+.cartel img{width:100%;aspect-ratio:1.92;object-fit:cover;display:block;border:1px solid rgba(215,173,85,.35);background:#000}
+.cartel h3{margin:10px 0 4px;font:700 17px var(--serif);color:var(--oro2)}
+.cartel .est{font-size:12px;color:var(--gris);margin-bottom:10px}
+.cartel label.btn{display:inline-block}
+.caja{border:1px solid var(--linea);background:var(--n2);padding:20px;margin-bottom:16px}
+.caja h3{margin:0 0 8px;font:700 20px var(--serif);color:var(--oro2)}
+.caja p{color:#d9d2c4;margin:0 0 10px;font-size:14px}
+.caja .fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.caja label{color:#d9d2c4;font-size:14px}.caja input[type=email],.caja select{min-height:40px;padding:8px 12px;border:1px solid #4b4538;background:#101113;border-radius:6px;min-width:260px}
+.res{margin-top:12px;font-size:13px;color:var(--gris)}
+dialog{border:1px solid var(--oro);background:#121214;color:var(--crema);padding:0;max-width:min(560px,94vw);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog .dh{padding:16px 20px;border-bottom:1px solid var(--linea);font:700 20px var(--serif);color:var(--oro3)}
+dialog .db{padding:18px 20px;font-size:14px}
+dialog .df{padding:14px 20px;border-top:1px solid var(--linea);display:flex;gap:8px;justify-content:flex-end}
+dialog select,dialog textarea{width:100%;min-height:42px;padding:9px 12px;border:1px solid #4b4538;background:#0b0b0c;border-radius:6px;margin-top:6px}
+dialog textarea{min-height:120px}
+dialog label.chk{display:flex;gap:8px;align-items:flex-start;margin-top:14px;color:#ddd5c6}
+dialog ol{padding-left:18px;margin:0}dialog li{margin-bottom:6px;color:#ddd5c6}dialog li small{color:var(--gris)}
+.prog .cab .badge{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font:800 10px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
+.badge.si{color:var(--verde);border:1px solid #3a6142;background:#112016}.badge.no{color:var(--rojo);border:1px solid #6e2f29;background:#241210}.badge.nuevo{color:var(--azul);border:1px solid #34506f;background:#111b27}
+.prog .meta{color:var(--gris);font-size:12px;margin-top:3px}.prog .cab .acc2{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.prog.oculto .cab img{opacity:.45}dialog input[type=text],dialog input[type=date],dialog input[type=time],dialog input[type=number]{width:100%;min-height:42px;padding:9px 12px;border:1px solid #4b4538;background:#0b0b0c;border-radius:6px;margin-top:6px;color:inherit}
+dialog .dl{display:block;margin-top:12px;color:#ddd5c6;font-size:13px;font-weight:600}dialog .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi small{display:block;margin-top:4px;color:#7f7a70;font-size:11px}.kpi .bar{margin-top:8px;width:100%}.kpi.kq b{color:var(--verde)}
+.pshow{border:1px solid var(--linea);background:linear-gradient(160deg,#151412,#0d0d0e);margin-bottom:14px;border-radius:6px;overflow:hidden}
+.pshow.oculto{opacity:.72}.pshow.oculto .phead img{filter:grayscale(.7)}
+.phead{display:grid;grid-template-columns:200px 1fr auto;gap:18px;padding:16px;align-items:center}
+.phead img{width:200px;aspect-ratio:1.92;object-fit:cover;border:1px solid rgba(215,173,85,.4);border-radius:3px;background:#000}
+.pinfo h3{margin:0;font:700 22px/1.2 var(--serif);color:var(--oro3)}
+.pbadges{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px}.psala{color:var(--gris);font-size:12px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font:800 10px/1.6 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.badge.si{color:var(--verde);border:1px solid #3a6142;background:#112016}.badge.no{color:var(--rojo);border:1px solid #6e2f29;background:#241210}.badge.nuevo{color:var(--azul);border:1px solid #34506f;background:#111b27}
+.pstats{display:flex;gap:26px;margin-top:12px;flex-wrap:wrap}.pstats b{display:block;font:900 26px/1 var(--serif);color:var(--oro3)}.pstats span{display:block;margin-top:4px;color:var(--gris);font-size:11px;letter-spacing:.06em;text-transform:uppercase}.pstats .q b{color:var(--verde)}
+.bar.big{height:6px;width:min(420px,100%);margin-top:12px}
+.pacc{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.ptoggle{display:flex;justify-content:space-between;width:100%;padding:11px 16px;border:0;border-top:1px solid var(--linea);background:#121211;color:var(--oro2);font-weight:700;font-size:13px;cursor:pointer;text-align:left}
+.ptoggle:hover{background:#18170f}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:14px 16px 16px;border-top:1px solid #1f1d19}
+.fchip{position:relative;padding:11px 12px;border:1px solid #2f2b22;border-left:3px solid var(--verde);border-radius:4px;background:#121212}
+.fchip.llena,.fchip.cero{border-left-color:var(--rojo)}.fchip.oculta{border-left-color:#6b6b6b;opacity:.8}.fchip.pasada{border-left-color:#3a3a3a;opacity:.45}
+.fchip .fd{font-weight:700;font-size:13px;color:#f1e8d6;padding-right:16px}.fchip .fn2{margin-top:6px;font-size:12px;color:var(--gris)}.fchip .fn2 b{color:var(--oro3);font-size:15px}
+.fchip .bar{width:100%;margin-top:6px}.fchip .fe{margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--verde)}
+.fchip.llena .fe,.fchip.cero .fe{color:var(--rojo)}.fchip.oculta .fe,.fchip.pasada .fe{color:var(--gris)}.fchip .fo{margin-top:5px;font-size:11px;color:#bfb6a6}
+.fchip .x{position:absolute;top:5px;right:6px;width:22px;height:22px;border:0;border-radius:50%;background:transparent;color:#8f7f6a;font-size:16px;line-height:1;cursor:pointer}.fchip .x:hover{background:#2a1212;color:#ffb5b5}
+@media(max-width:760px){.phead{grid-template-columns:1fr}.phead img{width:100%}.pacc{flex-direction:row;flex-wrap:wrap}.pstats{gap:18px}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1c1a16;border:1px solid var(--oro);padding:11px 18px;border-radius:8px;font-size:14px;z-index:99;opacity:0;transition:opacity .25s;pointer-events:none;max-width:92vw}
+#toast.on{opacity:1}#toast.ko{border-color:#b54a4a}
+.hidden{display:none!important}
+@media(max-width:760px){.sol{grid-template-columns:96px 1fr}.sol .poster{width:96px}.sol .der{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;text-align:left;min-width:0}.top img{width:56px}.top .sub{display:none}.top .wrap{flex-wrap:wrap;gap:10px 14px}.top .acc{width:100%;justify-content:flex-start;margin:0}.filtros select{flex:1 1 100%}.kpi b{font-size:24px}.show .cab img{width:100px}table.fx .nombres{display:none}}
+</style>
+</head>
+<body>
+<header class="top hidden" id="top"><div class="wrap">
+  <img src="/img/logo-oro.png" alt="Gran Teatro Pavón">
+  <div><h1>Panel de invitaciones</h1><div class="sub">Campaña de eventos corporativos · 3 dic 2026 – 31 ene 2027</div></div>
+  <div class="acc"><button class="btn" id="refresh">Actualizar</button><button class="btn oro" id="csv">Exportar CSV</button><button class="btn" id="salir">Salir</button></div>
+</div></header>
+
+<section id="login" class="login">
+  <img src="/img/logo-oro.png" alt="Gran Teatro Pavón">
+  <h2>Panel de invitaciones</h2>
+  <input id="password" type="password" autocomplete="current-password" placeholder="Contraseña del panel" aria-label="Contraseña del panel">
+  <button class="btn oro" id="enter" style="width:100%;min-height:46px">Entrar</button>
+  <div id="login-error" class="err hidden"></div>
+</section>
+
+<main class="wrap hidden" id="app">
+  <div class="kpis" id="kpis"></div>
+  <nav class="tabs" id="tabs">
+    <button data-t="solicitudes" class="on">Solicitudes</button>
+    <button data-t="programacion">Programación</button>
+    <button data-t="funciones">Funciones y cupos</button>
+    <button data-t="carteles">Carteles</button>
+    <button data-t="invitados">Lista de invitados</button>
+    <button data-t="correos">Correos</button>
+  </nav>
+
+  <section data-p="solicitudes">
+    <div class="filtros">
+      <input id="q" type="search" placeholder="Buscar por nombre, empresa o correo">
+      <select id="fShow"><option value="">Todos los espectáculos</option></select>
+      <select id="fEstado"><option value="">Todos los estados</option></select>
+      <select id="fCuando"><option value="">Todas las funciones</option><option value="prox">Próximas</option><option value="pas">Ya celebradas</option></select>
+    </div>
+    <div id="lista"></div>
+  </section>
+
+  <section data-p="programacion" class="hidden">
+    <div class="kpis" id="progKpis" style="margin-top:0"></div>
+    <div class="filtros">
+      <input id="pq" type="search" placeholder="Buscar espectáculo, sala o función">
+      <select id="pVis"><option value="">Todos</option><option value="si">Visibles en la web</option><option value="no">Ocultos en la web</option></select>
+      <button class="btn oro" id="nuevoShow">+ Nuevo espectáculo</button>
+    </div>
+    <p class="hint">Un espectáculo oculto no aparece en la web, pero conserva sus funciones y solicitudes. Una función solo se puede quitar si no tiene solicitudes activas.</p>
+    <div id="programa"></div>
+  </section>
+
+  <section data-p="funciones" class="hidden">
+    <p class="hint">El cupo se cambia aquí sin volver a desplegar. Un cupo 0 retira la función de la web. Las solicitudes canceladas devuelven sus plazas.</p>
+    <label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="verPasadas"> Mostrar funciones ya celebradas</label>
+    <div id="funciones"></div>
+  </section>
+
+  <section data-p="carteles" class="hidden">
+    <p class="hint">La imagen de cada espectáculo aparece en los correos (invitado, taquilla, gerencia y comunicación) y en este panel. Formato horizontal; si subes un cartel vertical se encaja entero sobre un fondo a juego.</p>
+    <div class="carteles" id="carteles"></div>
+  </section>
+
+  <section data-p="invitados" class="hidden">
+    <div class="caja">
+      <h3>Correos autorizados: <span id="count">—</span></h3>
+      <p>Los cuatro correos internos (eventos, gerencia, fernando y taquilla @granteatropavon.com) están siempre autorizados. Ahora hay <b id="externos">0</b> correos externos.</p>
+      <p>Cada importación sustituye la lista externa y conserva las solicitudes. Antes de importar, quita las bajas. Archivo TXT o CSV con una columna de correos, o JSON con una lista de direcciones. Los correos se convierten en huellas SHA-256 en tu navegador: el servidor no guarda las direcciones de la lista.</p>
+      <div class="fila"><input type="file" id="upload" accept=".csv,.txt,.json"><button class="btn oro" id="import">Cargar lista</button></div>
+      <div class="fila"><button class="btn" id="original">Activar los 623 contactos de Príncipe Pío</button><button class="btn rojo" id="clear">Dejar solo el equipo interno</button></div>
+    </div>
+  </section>
+
+  <section data-p="correos" class="hidden">
+    <div class="caja">
+      <h3>Avisos automáticos</h3>
+      <p>Cada solicitud nueva, confirmación, cancelación o cambio de función llega con la imagen del espectáculo a: <b id="avisos"></b>.</p>
+      <p>El invitado recibe el acuse al enviar el formulario, la confirmación cuando se pulsa «Confirmar» y, si se marca la casilla, los avisos de cambio o cancelación. El seguimiento comercial solo se envía a mano a quien ha asistido.</p>
+    </div>
+    <div class="caja">
+      <h3>Versión de los correos</h3>
+      <p>Elige si cada grupo recibe la versión oscura (negro y oro) o la clara (crema y marrón, la de la plantilla de eventos). La clara se lee mejor en clientes de correo que invierten los colores.</p>
+      <div class="fila"><label style="min-width:170px">Invitados</label><select id="temaInv"><option value="oscuro">Oscura · negro y oro</option><option value="claro">Clara · crema y marrón</option></select></div>
+      <div class="fila"><label style="min-width:170px">Taquilla, gerencia y comunicación</label><select id="temaInt"><option value="oscuro">Oscura · negro y oro</option><option value="claro">Clara · crema y marrón</option></select></div>
+      <div class="fila"><button class="btn oro" id="temaBtn">Guardar versión</button></div>
+    </div>
+    <div class="caja">
+      <h3>Enviar correos de prueba</h3>
+      <p>Manda a una dirección los nueve correos del circuito con datos de ejemplo. No crea solicitudes ni descuenta plazas.</p>
+      <div class="fila"><input type="email" id="pruebaTo" value="fernando@granteatropavon.com"><select id="pruebaPase"></select><select id="pruebaTema"><option value="">Versión guardada</option><option value="oscuro">Oscura</option><option value="claro">Clara</option></select><button class="btn oro" id="pruebaBtn">Enviar prueba</button></div>
+      <div class="res" id="pruebaRes"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg"><form method="dialog"><div class="dh" id="dlgT"></div><div class="db" id="dlgB"></div><div class="df"><button class="btn" value="no">Cerrar</button><button class="btn oro" id="dlgOk" value="ok">Aceptar</button></div></form></dialog>
+<div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)]
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+let pass='',D=null
+const ESTADOS={pendiente:'Pendiente',confirmada:'Confirmada',entregada:'Entregada',asistio:'Asistió',no_asistio:'No asistió',cancelada:'Cancelada'}
+const CORREOS={recibida:'Acuse',nueva:'Aviso interno',confirmada:'Confirmación',confirmadaInterno:'Aviso taquilla',cancelada:'Cancelación',canceladaInterno:'Aviso cancelación',cambio:'Cambio',cambioInterno:'Aviso cambio',seguimiento:'Seguimiento'}
+const fmt=iso=>new Date(iso).toLocaleString('es-ES',{timeZone:'Europe/Madrid',day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'})
+const ent=n=>n+(n==1?' entrada':' entradas')
+
+function toast(m,ko){const t=$('#toast');t.textContent=m;t.className='on'+(ko?' ko':'');clearTimeout(t._t);t._t=setTimeout(()=>t.className='',3500)}
+async function api(op,body={}){
+  const r=await fetch('/api?op='+op,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:pass,...body})})
+  const x=await r.json().catch(()=>({error:'Respuesta no válida del servidor'}))
+  if(!r.ok)throw Error(x.error||'Error '+r.status)
+  return x
+}
+function dialogo(titulo,html,okTxt='Aceptar'){return new Promise(res=>{$('#dlgT').textContent=titulo;$('#dlgB').innerHTML=html;$('#dlgOk').textContent=okTxt;$('#dlgOk').classList.toggle('hidden',!okTxt);const d=$('#dlg');d.onclose=()=>res(d.returnValue==='ok');d.returnValue='';d.showModal()})}
+const resumenCorreos=c=>Object.entries(c||{}).map(([k,v])=>`${CORREOS[k]||k}: ${v==='enviado'?'enviado':'error'}`).join(' · ')
+
+async function accion(btn,fn,okMsg){btn&&(btn.disabled=true);try{const r=await fn();toast(okMsg+(r?.correos&&Object.keys(r.correos).length?' · '+resumenCorreos(r.correos):''));await load()}catch(e){toast(e.message,true)}finally{btn&&(btn.disabled=false)}}
+
+// ---------- Carga ----------
+async function load(){
+  D=await api('data')
+  $('#count').textContent=D.count;$('#externos').textContent=D.externos;$('#avisos').textContent=D.avisos.join(', ')
+  const shows=Object.values(D.shows)
+  const fs=$('#fShow'),cur=fs.value;fs.length=1;shows.forEach(s=>fs.add(new Option(s.show,s.key)));fs.value=cur
+  const fe=$('#fEstado'),ce=fe.value;fe.length=1;Object.entries(ESTADOS).forEach(([k,v])=>fe.add(new Option(v,k)));fe.value=ce
+  const pp=$('#pruebaPase'),cp=pp.value;pp.length=0;D.funciones.filter(f=>!f.pasada).forEach(f=>pp.add(new Option(f.show+' · '+f.label,f.id)));if(cp)pp.value=cp
+  if(D.tema){$('#temaInv').value=D.tema.invitado;$('#temaInt').value=D.tema.interno}
+  kpis();lista();programa();funciones();carteles()
+}
+function kpis(){
+  const s=D.solicitudes,act=s.filter(x=>x.estado!=='cancelada'),sum=a=>a.reduce((t,x)=>t+Number(x.invitaciones),0),by=e=>s.filter(x=>x.estado===e)
+  const emp=new Set(act.map(x=>(x.empresa||'').trim().toLowerCase())).size
+  const fut=D.funciones.filter(f=>!f.pasada),libres=fut.reduce((t,f)=>t+Math.max(0,f.cupo-f.usados),0),total=D.funciones.reduce((t,f)=>t+f.cupo,0)
+  const k=[[act.length,'Solicitudes activas'],[emp,'Empresas'],[sum(act),'Entradas solicitadas'],[by('pendiente').length,'Pendientes de confirmar',by('pendiente').length>0],[sum(by('confirmada'))+sum(by('entregada'))+sum(by('asistio'))+sum(by('no_asistio')),'Entradas confirmadas'],[sum(by('entregada'))+sum(by('asistio'))+sum(by('no_asistio')),'Entradas entregadas'],[by('asistio').length,'Asistieron'],[by('cancelada').length,'Canceladas'],[libres+' / '+total,'Plazas libres']]
+  $('#kpis').innerHTML=k.map(([n,l,a])=>`<div class="kpi${a?' alerta':''}"><b>${n}</b><span>${l}</span></div>`).join('')
+}
+
+// ---------- Solicitudes ----------
+function filtradas(){
+  const q=$('#q').value.trim().toLowerCase(),sh=$('#fShow').value,es=$('#fEstado').value,cu=$('#fCuando').value,now=Date.now()
+  return D.solicitudes.filter(x=>(!q||[x.nombre,x.empresa,x.email].join(' ').toLowerCase().includes(q))&&(!sh||x.pase.split('-')[0]===sh)&&(!es||x.estado===es)&&(!cu||(cu==='prox'?Date.parse(x.inicio)>now:Date.parse(x.inicio)<=now)))
+}
+function lista(){
+  const xs=filtradas()
+  if(!xs.length){$('#lista').innerHTML=`<div class="vacio">${D.solicitudes.length?'Ninguna solicitud coincide con el filtro.':'Todavía no hay solicitudes.'}</div>`;return}
+  $('#lista').innerHTML=xs.map(x=>{
+    const sh=D.shows[x.pase.split('-')[0]]||{},f=D.funciones.find(f=>f.id===x.pase)||{},c=x.correos||{}
+    const mails=['recibida','nueva','confirmada','seguimiento'].filter(k=>c[k]).map(k=>`<span class="${c[k].estado==='enviado'?'ok':'ko'}" title="${esc(c[k].a||'')} · ${esc(fmt(c[k].at))}${c[k].error?' · '+esc(c[k].error):''}">${CORREOS[k]} ${c[k].estado==='enviado'?'✓':'✗'}</span>`).join('')
+    const b=(a,t,cl='')=>`<button class="btn sm ${cl}" data-a="${a}" data-id="${esc(x.id)}">${t}</button>`
+    const main={pendiente:b('confirmar','Confirmar y avisar','oro')+b('cancelar','Cancelar','rojo'),confirmada:b('entregada','Entradas entregadas','oro')+b('cancelar','Cancelar','rojo'),entregada:b('asistio','Asistió','oro')+b('no_asistio','No asistió'),asistio:b('seguimiento',c.seguimiento?.estado==='enviado'?'Reenviar seguimiento':'Enviar seguimiento comercial','oro'),no_asistio:b('asistio','Marcar asistencia'),cancelada:b('reactivar','Reactivar')}[x.estado]||''
+    return `<article class="sol ${x.estado}">
+      <img class="poster" src="${esc(sh.img)}" alt="" loading="lazy">
+      <div><h3>${esc(x.show||x.funcion)}</h3><div class="fn">${esc(f.label||x.funcion)}</div>
+        <div class="who">${esc(x.nombre)}</div><div class="emp">${esc(x.empresa)}</div><div class="mail"><a href="mailto:${esc(x.email)}">${esc(x.email)}</a></div>
+        <div class="prev">Ya trabajó con el teatro: ${esc(x.ha_trabajado_antes)}${x.evento_anterior?' · '+esc(x.evento_anterior):''} · Solicitud ${esc(fmt(x.created_at))}</div>
+        ${x.notas?`<div class="notas">${esc(x.notas)}</div>`:''}</div>
+      <div class="der"><span class="chip ${x.estado}">${ESTADOS[x.estado]||x.estado}</span><div class="n">${x.invitaciones} <small>${x.invitaciones==1?'entrada':'entradas'}</small></div><div class="mails">${mails}</div></div>
+      <div class="acts">${main}<span class="sep"></span>${x.estado!=='cancelada'?b('funcion','Cambiar función'):''}${b('notas','Notas')}${b('mas','Más…')}</div>
+    </article>`}).join('')
+}
+$('#lista').addEventListener('click',async e=>{
+  const btn=e.target.closest('button[data-a]');if(!btn)return
+  const id=btn.dataset.id,x=D.solicitudes.find(s=>s.id===id),a=btn.dataset.a,quien=`<b>${esc(x.nombre)}</b> (${esc(x.empresa)}) · ${esc(x.show)} · ${ent(x.invitaciones)}`
+  if(a==='confirmar'){
+    if(await dialogo('Confirmar invitaciones',`${quien}<label class="chk"><input type="checkbox" id="av" checked> Enviar al invitado el correo de confirmación con las instrucciones de recogida</label><p class="hint" style="margin-top:12px">Taquilla, gerencia y comunicación reciben el aviso para preparar las entradas.</p>`,'Confirmar'))
+      accion(btn,()=>api('estado',{id,estado:'confirmada',avisar:$('#av').checked}),'Solicitud confirmada')
+  }else if(a==='cancelar'){
+    if(await dialogo('Cancelar solicitud',`${quien}<p>Las plazas vuelven a la función y se conserva el registro.</p><label class="chk"><input type="checkbox" id="av"> Avisar al invitado de la cancelación</label>`,'Cancelar solicitud'))
+      accion(btn,()=>api('estado',{id,estado:'cancelada',avisar:$('#av').checked}),'Solicitud cancelada')
+  }else if(['entregada','asistio','no_asistio'].includes(a)){accion(btn,()=>api('estado',{id,estado:a}),ESTADOS[a])}
+  else if(a==='reactivar'){accion(btn,()=>api('estado',{id,estado:'pendiente'}),'Solicitud reactivada')}
+  else if(a==='seguimiento'){
+    if(await dialogo('Seguimiento comercial',`${quien}<p>Se envía el correo «Gracias por tu visita», firmado por Sandra Minguela, con la información de los espacios para eventos.</p><p class="hint">Envíalo solo si hay base para el contacto comercial (la persona ha venido y no ha pedido la baja).</p>`,'Enviar'))
+      accion(btn,()=>api('reenviar',{id,tipo:'seguimiento'}),'Seguimiento')
+  }else if(a==='funcion'){
+    const ops=D.funciones.filter(f=>!f.pasada&&f.id!==x.pase&&f.cupo-f.usados>=x.invitaciones).map(f=>`<option value="${f.id}">${esc(f.show)} · ${esc(f.label)} · quedan ${f.cupo-f.usados}</option>`).join('')
+    if(!ops){toast('No hay otra función con plazas suficientes',true);return}
+    if(await dialogo('Cambiar función',`${quien}<p class="hint" style="margin:10px 0 0">Ahora: ${esc(x.funcion)}</p><select id="nf">${ops}</select><label class="chk"><input type="checkbox" id="av" checked> Avisar al invitado del cambio</label><p class="hint" style="margin-top:10px">Taquilla, gerencia y comunicación reciben el aviso del cambio.</p>`,'Cambiar'))
+      accion(btn,()=>api('funcion',{id,pase:$('#nf').value,avisar:$('#av').checked}),'Función cambiada')
+  }else if(a==='notas'){
+    if(await dialogo('Notas comerciales',`${quien}<textarea id="nt" placeholder="Interés, próximos pasos, presupuesto…">${esc(x.notas||'')}</textarea>`,'Guardar'))
+      accion(btn,()=>api('notas',{id,notas:$('#nt').value}),'Notas guardadas')
+  }else if(a==='mas'){
+    const c=x.correos||{}
+    const lc=Object.entries(c).map(([k,v])=>`<li>${CORREOS[k]||k}: <b>${v.estado==='enviado'?'enviado':'error'}</b> <small>${esc(fmt(v.at))} · ${esc(v.a)}${v.error?' · '+esc(v.error):''}</small></li>`).join('')||'<li>Sin correos registrados</li>'
+    const h=(x.historial||[]).map(h=>`<li>${esc(h.accion)} <small>${esc(fmt(h.at))}</small></li>`).join('')
+    const bb=(t,k)=>`<button type="button" class="btn sm" data-x="${k}">${t}</button>`
+    const reenvios=[bb('Reenviar acuse al invitado','recibida'),bb('Reenviar aviso interno','nueva')].concat(['confirmada','entregada','asistio','no_asistio'].includes(x.estado)?[bb('Reenviar confirmación al invitado','confirmada'),bb('Reenviar aviso a taquilla','confirmadaInterno')]:[]).join(' ')
+    const html=`${quien}<p style="margin-top:14px"><b>Correos</b></p><ol>${lc}</ol><p style="margin-top:14px"><b>Historial</b></p><ol>${h}</ol>
+      <p style="margin-top:14px"><b>Acciones</b></p><div style="display:flex;gap:6px;flex-wrap:wrap">${reenvios} ${x.estado!=='cancelada'?`<button type="button" class="btn sm" data-x="n${x.invitaciones==1?2:1}">Cambiar a ${ent(x.invitaciones==1?2:1)}</button>`:''} <button type="button" class="btn sm rojo" data-x="borrar">Borrar (solo pruebas)</button></div>
+      <p class="hint" style="margin-top:12px">Borrar elimina la solicitud sin dejar rastro. Para clientes reales usa «Cancelar».</p>`
+    const p=dialogo('Detalle de la solicitud',html,'')
+    $('#dlgB').onclick=async ev=>{const k=ev.target.dataset?.x;if(!k)return;ev.target.disabled=true
+      try{
+        if(k==='borrar'){if(!confirm('¿Borrar definitivamente esta solicitud?'))return;await api('borrar',{id});toast('Solicitud borrada')}
+        else if(k[0]==='n'&&/^n[12]$/.test(k)){await api('entradas',{id,invitaciones:Number(k[1])});toast('Entradas actualizadas')}
+        else{const r=await api('reenviar',{id,tipo:k});toast(r.ok?'Correo reenviado':'El correo ha dado error',!r.ok)}
+        $('#dlg').close();await load()
+      }catch(e){toast(e.message,true)}finally{ev.target.disabled=false}}
+    await p;$('#dlgB').onclick=null
+  }
+})
+;['#q','#fShow','#fEstado','#fCuando'].forEach(s=>$(s).addEventListener('input',lista))
+
+// ---------- Programación ----------
+const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0
+const resumen=fs=>{const fut=fs.filter(f=>!f.pasada),cupo=fut.reduce((t,f)=>t+f.cupo,0),ped=fut.reduce((t,f)=>t+f.usados,0)
+  return{total:fs.length,fut:fut.length,abiertas:fut.filter(f=>!f.oculta&&f.cupo-f.usados>0).length,completas:fut.filter(f=>f.cupo>0&&f.cupo-f.usados<=0).length,cupo,ped,quedan:Math.max(0,cupo-ped)}}
+const abiertos=new Set()
+function programa(){
+  const q=$('#pq').value.trim().toLowerCase(),vis=$('#pVis').value
+  const shows=Object.values(D.shows)
+  const g=resumen(D.funciones.filter(f=>D.shows[f.key]?.visible!==false))
+  $('#progKpis').innerHTML=[
+    [shows.length,'Espectáculos',`${shows.filter(s=>s.visible).length} visibles en la web`],
+    [g.abiertas,'Funciones disponibles',`${g.completas} completas · ${g.fut} próximas`],
+    [g.cupo,'Invitaciones en juego','en funciones próximas'],
+    [g.ped,'Pedidas',pct(g.ped,g.cupo)+' % del cupo'],
+    [g.quedan,'Quedan','por repartir']
+  ].map(([n,l,sub],i)=>`<div class="kpi${i===4?' kq':''}"><b>${n}</b><span>${l}</span><small>${sub}</small>${i===3?`<div class="bar"><i style="width:${pct(g.ped,g.cupo)}%"></i></div>`:''}</div>`).join('')
+  const lista=shows.filter(s=>(!vis||(vis==='si')===s.visible)&&(!q||[s.show,s.sala,s.slug].join(' ').toLowerCase().includes(q)||D.funciones.some(f=>f.key===s.key&&f.label.toLowerCase().includes(q))))
+  if(!lista.length){$('#programa').innerHTML='<div class="vacio">Ningún espectáculo coincide con el filtro.</div>';return}
+  $('#programa').innerHTML=lista.map(s=>{
+    const fs=D.funciones.filter(f=>f.key===s.key),r=resumen(fs),open=abiertos.has(s.key)||!!q
+    const chips=fs.map(f=>{const libres=Math.max(0,f.cupo-f.usados),est=f.pasada?'pasada':f.oculta?'oculta':f.cupo===0?'cero':libres===0?'llena':'abierta'
+      const txt={pasada:'Celebrada',oculta:'Oculta',cero:'Sin cupo',llena:'Completa',abierta:libres===1?'Queda 1':'Quedan '+libres}[est]
+      return `<div class="fchip ${est}">${!f.pasada&&!f.usados?`<button class="x" data-quitar="${f.id}" title="Quitar función" aria-label="Quitar función">×</button>`:''}
+        <div class="fd">${esc(f.label)}</div><div class="fn2"><b>${f.usados}</b> / ${f.cupo} pedidas</div><div class="bar"><i style="width:${pct(f.usados,f.cupo)}%"></i></div>
+        <div class="fe">${txt}${f.sala?' · '+esc(f.sala):''}</div>${f.observaciones?`<div class="fo">${esc(f.observaciones)}</div>`:''}</div>`}).join('')
+    return `<article class="pshow ${s.visible?'':'oculto'}">
+      <div class="phead"><img src="${esc(s.img)}" alt="">
+        <div class="pinfo"><h3>${esc(s.show)}</h3>
+          <div class="pbadges"><span class="badge ${s.visible?'si':'no'}">${s.visible?'Visible en la web':'Oculto en la web'}</span>${s.nuevo?'<span class="badge nuevo">Nuevo</span>':''}${s.sala?`<span class="psala">${esc(s.sala)}</span>`:''}</div>
+          <div class="pstats"><div><b>${r.abiertas}</b><span>funciones disponibles</span></div><div><b>${r.ped}</b><span>de ${r.cupo} pedidas</span></div><div class="q"><b>${r.quedan}</b><span>quedan</span></div></div>
+          <div class="bar big"><i style="width:${pct(r.ped,r.cupo)}%"></i></div></div>
+        <div class="pacc"><button class="btn sm oro" data-nf="${s.key}">+ Nueva función</button><button class="btn sm" data-vis="${s.key}">${s.visible?'Ocultar en la web':'Mostrar en la web'}</button><button class="btn sm rojo" data-del="${s.key}">Eliminar</button></div>
+      </div>
+      <button class="ptoggle" data-tog="${s.key}">${open?'Ocultar funciones':'Ver las '+r.total+(r.total===1?' función':' funciones')} <span>${open?'▲':'▼'}</span></button>
+      ${open?(fs.length?`<div class="fgrid">${chips}</div>`:'<p class="hint" style="padding:0 16px 16px">Sin funciones todavía. Pulsa «+ Nueva función».</p>'):''}
+    </article>`}).join('')
+}
+;['#pq','#pVis'].forEach(x=>$(x).addEventListener('input',programa))
+const slugify=v=>v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')
+$('#nuevoShow').onclick=async e=>{
+  const p=dialogo('Nuevo espectáculo',`<label class="dl">Título<input type="text" id="nsT" maxlength="120"></label>
+    <div class="g2"><label class="dl">Espacio o sala<input type="text" id="nsS" maxlength="80" placeholder="Sala principal, Ambigú…"></label><label class="dl">Slug<input type="text" id="nsU" maxlength="80"></label></div>
+    <label class="dl">Notas para el invitado<textarea id="nsN" maxlength="300" placeholder="Edad recomendada, acceso…"></textarea></label>
+    <label class="chk"><input type="checkbox" id="nsV" checked> Visible en la web desde ya</label>
+    <p class="hint" style="margin-top:10px">Después podrás añadirle funciones y subir su cartel en la pestaña Carteles.</p>`,'Crear espectáculo')
+  let tocado=false;$('#nsU').oninput=()=>tocado=true;$('#nsT').oninput=()=>{if(!tocado)$('#nsU').value=slugify($('#nsT').value)}
+  if(await p)accion(e.target,()=>api('crearEspectaculo',{nombre:$('#nsT').value,sala:$('#nsS').value,slug:$('#nsU').value,nota:$('#nsN').value,visible:$('#nsV').checked}),'Espectáculo creado')
+}
+$('#programa').addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return
+  if(b.dataset.tog){const k=b.dataset.tog;abiertos.has(k)?abiertos.delete(k):abiertos.add(k);programa();return}
+  if(b.dataset.del){const s=D.shows[b.dataset.del],r=resumen(D.funciones.filter(f=>f.key===s.key))
+    if(await dialogo('Eliminar espectáculo',`<b>${esc(s.show)}</b><p style="margin-top:10px">Se quitan el espectáculo y sus ${r.total} funciones de la web y del panel. Si tiene solicitudes activas no se podrá eliminar: en ese caso usa «Ocultar en la web».</p>`,'Eliminar'))
+      accion(b,()=>api('eliminarEspectaculo',{key:s.key}),'Espectáculo eliminado');return}
+  if(b.dataset.nf){const s=D.shows[b.dataset.nf]
+    if(await dialogo('Nueva función · '+s.show,`<div class="g2"><label class="dl">Fecha<input type="date" id="nfF"></label><label class="dl">Hora<input type="time" id="nfH" value="19:30"></label></div>
+      <div class="g2"><label class="dl">Sala<input type="text" id="nfS" maxlength="80" value="${esc(s.sala||'')}"></label><label class="dl">Invitaciones (cupo)<input type="number" id="nfC" min="0" max="50" value="4"></label></div>
+      <label class="dl">Estado<select id="nfE"><option value="abierta">Abierta: aparece en la web</option><option value="oculta">Oculta: solo en el panel</option></select></label>
+      <label class="dl">Observaciones<textarea id="nfO" maxlength="300"></textarea></label>`,'Crear función'))
+      accion(b,()=>api('crearFuncion',{key:s.key,fecha:$('#nfF').value,hora:$('#nfH').value,cupo:$('#nfC').value,sala:$('#nfS').value,estado:$('#nfE').value,observaciones:$('#nfO').value}),'Función creada')}
+  else if(b.dataset.vis){const s=D.shows[b.dataset.vis],nuevo=!s.visible
+    if(await dialogo(nuevo?'Mostrar en la web':'Ocultar en la web',`<b>${esc(s.show)}</b><p style="margin-top:10px">Ahora está <b>${s.visible?'visible':'oculto'}</b> en la web. ${nuevo?'Sus funciones abiertas con plazas volverán a aparecer en el formulario.':'Desaparecerá del formulario; las solicitudes ya hechas se mantienen.'}</p>`,nuevo?'Mostrar':'Ocultar'))
+      accion(b,()=>api('visibilidad',{key:s.key,visible:nuevo}),nuevo?'Espectáculo visible':'Espectáculo oculto')}
+  else if(b.dataset.quitar){const f=D.funciones.find(x=>x.id===b.dataset.quitar)
+    if(await dialogo('Quitar función',`<b>${esc(f.show)}</b><p style="margin-top:10px">${esc(f.label)}${f.sala?' · '+esc(f.sala):''}</p><p class="hint" style="margin-top:10px">La función desaparece de la web y del panel. Si tiene solicitudes activas no se podrá quitar.</p>`,'Quitar función'))
+      accion(b,()=>api('quitarFuncion',{pase:f.id}),'Función quitada')}
+})
+
+// ---------- Funciones ----------
+function funciones(){
+  const ver=$('#verPasadas').checked,grupos={}
+  D.funciones.forEach(f=>{(grupos[f.key]||=[]).push(f)})
+  $('#funciones').innerHTML=Object.entries(grupos).map(([k,fs])=>{
+    const sh=D.shows[k],vis=fs.filter(f=>ver||!f.pasada);if(!vis.length)return''
+    const cupo=fs.reduce((t,f)=>t+f.cupo,0),us=fs.reduce((t,f)=>t+f.usados,0)
+    const rows=vis.map(f=>{
+      const nombres=D.solicitudes.filter(x=>x.pase===f.id&&x.estado!=='cancelada').map(x=>`${esc(x.nombre)} (${esc(x.empresa)}) · ${x.invitaciones} · ${ESTADOS[x.estado]}`).join('<br>')
+      return `<tr class="${f.pasada?'pasada':''}"><td>${esc(f.label)}</td><td><div class="cupo"><input type="number" min="0" max="50" value="${f.cupo}" data-c="${f.id}"${f.pasada?' disabled':''}><button class="btn sm" data-g="${f.id}"${f.pasada?' disabled':''}>Guardar</button></div>${f.cupo!==f.cupoBase?`<div class="mod">Modificado (inicial ${f.cupoBase}) · <a href="#" data-r="${f.id}">restaurar</a></div>`:''}</td><td>${f.usados}</td><td class="${f.cupo-f.usados<=0?'llena':''}">${f.cupo-f.usados<=0?'Completo':f.cupo-f.usados}</td><td class="nombres">${nombres||'—'}</td></tr>`}).join('')
+    return `<div class="show"><div class="cab"><img src="${esc(sh.img)}" alt=""><div><h3>${esc(sh.show)}</h3><div class="tot">${fs.length} funciones · ${us} de ${cupo} invitaciones solicitadas</div><div class="bar"><i style="width:${cupo?Math.min(100,us/cupo*100):0}%"></i></div></div></div>
+      <div style="overflow-x:auto"><table class="fx"><thead><tr><th>Función</th><th>Cupo</th><th>Pedidas</th><th>Libres</th><th class="nombres">Invitados</th></tr></thead><tbody>${rows}</tbody></table></div></div>`}).join('')
+}
+$('#verPasadas').onchange=funciones
+$('#funciones').addEventListener('click',e=>{
+  const g=e.target.dataset.g,r=e.target.dataset.r
+  if(g)accion(e.target,()=>api('cupo',{pase:g,cupo:$(`input[data-c="${g}"]`).value}),'Cupo guardado')
+  if(r){e.preventDefault();accion(null,()=>api('cupo',{pase:r,cupo:null}),'Cupo restaurado')}
+})
+
+// ---------- Carteles ----------
+function carteles(){
+  $('#carteles').innerHTML=Object.values(D.shows).map(s=>`<div class="cartel"><img src="${esc(s.img)}" alt=""><h3>${esc(s.show)}</h3><div class="est">${s.subida?'Cartel subido desde el panel':s.img.includes('teatro.jpg')?'Sin cartel: se usa la foto del teatro':'Imagen de la invitación'}</div>
+    <label class="btn sm oro">Subir imagen<input type="file" accept="image/*" data-k="${s.key}" hidden></label> ${s.subida?`<button class="btn sm" data-q="${s.key}">Quitar</button>`:''}</div>`).join('')
+}
+function banner(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{
+  const W=1200,H=625,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d')
+  const cover=Math.max(W/img.width,H/img.height),fit=Math.min(W/img.width,H/img.height)
+  const r=img.width/img.height
+  if(Math.abs(r-W/H)<.25){x.drawImage(img,(W-img.width*cover)/2,(H-img.height*cover)/2,img.width*cover,img.height*cover)}
+  else{x.filter='blur(28px) brightness(.55)';x.drawImage(img,(W-img.width*cover)/2,(H-img.height*cover)/2,img.width*cover,img.height*cover);x.filter='none';x.drawImage(img,(W-img.width*fit)/2,(H-img.height*fit)/2,img.width*fit,img.height*fit)}
+  res(c.toDataURL('image/jpeg',.86))};img.onerror=()=>rej(Error('No se puede leer la imagen'));img.src=URL.createObjectURL(file)})}
+$('#carteles').addEventListener('change',async e=>{const k=e.target.dataset.k,f=e.target.files[0];if(!k||!f)return
+  try{toast('Subiendo…');const data=await banner(f);await accion(null,()=>api('cartel',{key:k,data}),'Cartel actualizado')}catch(er){toast(er.message,true)}})
+$('#carteles').addEventListener('click',e=>{const k=e.target.dataset.q;if(k)accion(e.target,()=>api('cartel',{key:k,borrar:true}),'Cartel retirado')})
+
+// ---------- Lista de invitados ----------
+async function replaceList(mode){
+  try{
+    let hashes=[]
+    if(mode==='import'){
+      const file=$('#upload').files[0];if(!file)throw Error('Elige un archivo.')
+      const raw=(await file.text()).trim()
+      let items=raw.startsWith('[')?JSON.parse(raw):raw.split(/[\r\n;,\t]+/).map(v=>v.trim().replace(/^"|"$/g,'')).filter(Boolean)
+      items=items.filter(v=>!/^(email|e-mail|correo electrónico|correo)$/i.test(v))
+      items=[...new Set(items.map(v=>String(v).trim().toLowerCase()))]
+      if(!items.length||items.length>10000||items.some(x=>!/^\S+@[^@\s]+\.[a-z]{2,}$/i.test(x)))throw Error('Revisa el archivo: una sola columna de correos válidos.')
+      hashes=await Promise.all(items.map(async x=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x))),v=>v.toString(16).padStart(2,'0')).join('')))
+    }
+    const n=mode==='original'?623:hashes.length
+    if(!await dialogo('Sustituir lista de invitados',mode==='clear'?'Solo podrán pedir entradas los cuatro correos internos.':`La lista externa pasará a tener <b>${n}</b> direcciones. ¿Has quitado las bajas?`,'Sustituir'))return
+    await api('list',{original:mode==='original',hashes});toast('Lista actualizada');await load()
+  }catch(e){toast(e.message,true)}
+}
+for(const m of['import','original','clear'])$('#'+m).onclick=()=>replaceList(m)
+
+// ---------- Pruebas ----------
+$('#pruebaBtn').onclick=async e=>{e.target.disabled=true;$('#pruebaRes').textContent='Enviando…'
+  try{const r=await api('prueba',{to:$('#pruebaTo').value,pase:$('#pruebaPase').value,tema:$('#pruebaTema').value});$('#pruebaRes').innerHTML=Object.entries(r.resultados).map(([k,v])=>`${CORREOS[k]}: <b style="color:${v==='enviado'?'#8fc79a':'#ffb5b5'}">${v}</b>`).join(' · ')}
+  catch(er){$('#pruebaRes').textContent=er.message}finally{e.target.disabled=false}}
+
+$('#temaBtn').onclick=e=>accion(e.target,()=>api('tema',{invitado:$('#temaInv').value,interno:$('#temaInt').value}),'Versión de los correos guardada')
+
+// ---------- CSV ----------
+$('#csv').onclick=()=>{
+  const cols=[['created_at','Fecha solicitud'],['show','Espectáculo'],['funcion','Función'],['invitaciones','Entradas'],['estado','Estado'],['nombre','Nombre'],['empresa','Empresa'],['email','Correo'],['ha_trabajado_antes','Trabajó antes'],['evento_anterior','Proyecto anterior'],['c_recibida','Acuse'],['c_nueva','Aviso interno'],['c_confirmada','Confirmación'],['c_seguimiento','Seguimiento'],['notas','Notas'],['privacidad_aceptada','Privacidad aceptada']]
+  const val=(x,k)=>k.startsWith('c_')?(x.correos?.[k.slice(2)]?.estado||''):k==='estado'?ESTADOS[x.estado]:x[k]
+  const q=v=>{v=String(v??'');if(/^[=+@-]/.test(v.trim()))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}
+  const csv=[cols.map(c=>q(c[1])).join(';'),...filtradas().map(x=>cols.map(([k])=>q(val(x,k))).join(';'))].join('\r\n')
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));a.download='invitaciones-gran-teatro-pavon.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+
+// ---------- Navegación y acceso ----------
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('[data-p]').forEach(p=>p.classList.toggle('hidden',p.dataset.p!==t))}
+async function enter(){
+  pass=$('#password').value||pass;$('#login-error').classList.add('hidden')
+  try{await load();try{sessionStorage.pavonPanel=pass}catch{};$('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#top').classList.remove('hidden')}
+  catch(e){$('#login-error').textContent=e.message;$('#login-error').classList.remove('hidden');try{delete sessionStorage.pavonPanel}catch{}}
+}
+$('#enter').onclick=enter;$('#password').onkeydown=e=>{if(e.key==='Enter')enter()}
+$('#refresh').onclick=()=>load().then(()=>toast('Actualizado')).catch(e=>toast(e.message,true))
+$('#salir').onclick=()=>{try{delete sessionStorage.pavonPanel}catch{};location.reload()}
+try{if(sessionStorage.pavonPanel){pass=sessionStorage.pavonPanel;enter()}}catch{}
+</script>
+</body>
+</html>

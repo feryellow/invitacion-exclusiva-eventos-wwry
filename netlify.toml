@@ -1,16 +1,29 @@
 [build]
-  functions = "netlify/functions"
+publish = "public"
+functions = "netlify/functions"
+command = "echo 'Sin compilación'"
+
+[build.environment]
+NODE_VERSION = "22"
 
 [functions]
-  node_bundler = "esbuild"
+node_bundler = "esbuild"
+included_files = ["pases.json", "lista.json"]
 
 [[headers]]
-  for = "/panel.html"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-    Cache-Control = "no-store"
+for = "/*"
+[headers.values]
+X-Robots-Tag = "noindex, nofollow"
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
 
 [[headers]]
-  for = "/.netlify/functions/panel-data"
-  [headers.values]
-    Cache-Control = "no-store"
+for = "/panel.html"
+[headers.values]
+X-Frame-Options = "DENY"
+Cache-Control = "no-store"
+
+[[headers]]
+for = "/img/*"
+[headers.values]
+Cache-Control = "public, max-age=604800"

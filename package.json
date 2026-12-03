@@ -1,0 +1,10 @@
+{
+  "name": "invitaciones-granteatropavon",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/database": "^2.0.4",
+    "pg": "^8.13.0"
+  }
+}
