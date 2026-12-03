@@ -20,7 +20,7 @@ async function getApp() {
     get: k => store.getWithMetadata(k, { type: 'arrayBuffer' }),
     delete: k => store.delete(k)
   }
-  const from = env.MAIL_FROM || 'Gran Teatro Pavón <avisos@yellowmedia.es>'
+  const from = env.MAIL_FROM || 'Gran Teatro Pavón | Hospitality <hospitality@granteatropavon.com>'
   const send = async ({ to, subject, html, text, idempotencyKey }) => {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST', signal: AbortSignal.timeout(6000),

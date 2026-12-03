@@ -12,8 +12,8 @@ DATOS
 
 VARIABLES DE ENTORNO (Netlify)
   PANEL_PASSWORD  contraseña del panel (mínimo 20 caracteres)
-  RESEND_API_KEY  clave de Resend con permiso de envío para yellowmedia.es
-  MAIL_FROM       remitente, por defecto: Gran Teatro Pavón <avisos@yellowmedia.es>
+  RESEND_API_KEY  clave de Resend con permiso de envío para granteatropavon.com
+  MAIL_FROM       remitente, por defecto: Gran Teatro Pavón | Hospitality <hospitality@granteatropavon.com>
   NOTIFY_TO       destinatarios de los avisos internos, separados por comas
 
 CIRCUITO DE CORREOS (todos con la imagen del espectáculo)
